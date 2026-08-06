@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "807568540377",
+    "firebase_url": "https://nexora-shop-d5e19-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "nexora-shop-d5e19",
+    "storage_bucket": "nexora-shop-d5e19.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:807568540377:android:96ed69831b20b4378d34c8",
+        "android_client_info": {
+          "package_name": "com.example.nexora_shop"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "807568540377-ngg0hf8kng0gqg5tdn0npi57cbta2reu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDdXmVHD4OLr66JEfdckuembI4VDG05kZ0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "807568540377-ngg0hf8kng0gqg5tdn0npi57cbta2reu.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
