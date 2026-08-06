@@ -148,6 +148,62 @@ class FirestoreService {
     });
   }
 
+  /// Add product to Firestore
+  Future<void> addProduct(ProductModel product) async {
+    await _productsRef.doc(product.id).set({
+      'title': product.title,
+      'price': product.price,
+      'originalPrice': product.originalPrice,
+      'rating': product.rating,
+      'reviewCount': product.reviewCount,
+      'images': product.images,
+      'videoUrl': product.videoUrl,
+      'category': product.category,
+      'colors': product.colors,
+      'sizes': product.sizes,
+      'description': product.description,
+      'specifications': product.specifications,
+      'isTrending': product.isTrending,
+      'isNew': product.isNew,
+      'stock': product.stock,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+  }
+
+  /// Update existing product in Firestore
+  Future<void> updateProduct(ProductModel product) async {
+    await _productsRef.doc(product.id).update({
+      'title': product.title,
+      'price': product.price,
+      'originalPrice': product.originalPrice,
+      'images': product.images,
+      'videoUrl': product.videoUrl,
+      'category': product.category,
+      'colors': product.colors,
+      'sizes': product.sizes,
+      'description': product.description,
+      'specifications': product.specifications,
+      'isTrending': product.isTrending,
+      'isNew': product.isNew,
+      'stock': product.stock,
+    });
+  }
+
+  /// Delete product from Firestore
+  Future<void> deleteProduct(String productId) async {
+    await _productsRef.doc(productId).delete();
+  }
+
+  /// Add Category to Firestore
+  Future<void> addCategory(CategoryModel category) async {
+    await _categoriesRef.doc(category.id).set({
+      'name': category.name,
+      'imageUrl': category.imageUrl,
+      'iconName': 'shopping_bag',
+      'subCategories': category.subCategories,
+    });
+  }
+
   /// Update Order Status in Real-Time (Used by Admin Dashboard)
   Future<void> updateOrderStatus(String orderId, String newStatus) async {
     await _ordersRef.doc(orderId).update({

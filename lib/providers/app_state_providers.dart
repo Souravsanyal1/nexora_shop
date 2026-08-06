@@ -197,6 +197,55 @@ class AppStateProvider extends ChangeNotifier {
   Future<void> updateOrderStatus(String orderId, String newStatus) async {
     await _firestoreService.updateOrderStatus(orderId, newStatus);
   }
+
+  /// Real-Time Admin Product Add
+  Future<void> addProduct(ProductModel product) async {
+    _products = [product, ..._products];
+    notifyListeners();
+    try {
+      await _firestoreService.addProduct(product);
+    } catch (e) {
+      debugPrint('Add product firestore error: $e');
+    }
+  }
+
+  /// Real-Time Admin Product Update
+  Future<void> updateProduct(ProductModel product) async {
+    final idx = _products.indexWhere((p) => p.id == product.id);
+    if (idx >= 0) {
+      final updatedList = List<ProductModel>.from(_products);
+      updatedList[idx] = product;
+      _products = updatedList;
+      notifyListeners();
+    }
+    try {
+      await _firestoreService.updateProduct(product);
+    } catch (e) {
+      debugPrint('Update product firestore error: $e');
+    }
+  }
+
+  /// Real-Time Admin Product Delete
+  Future<void> deleteProduct(String productId) async {
+    _products = _products.where((p) => p.id != productId).toList();
+    notifyListeners();
+    try {
+      await _firestoreService.deleteProduct(productId);
+    } catch (e) {
+      debugPrint('Delete product firestore error: $e');
+    }
+  }
+
+  /// Real-Time Admin Category Add
+  Future<void> addCategory(CategoryModel category) async {
+    _categories = [..._categories, category];
+    notifyListeners();
+    try {
+      await _firestoreService.addCategory(category);
+    } catch (e) {
+      debugPrint('Add category firestore error: $e');
+    }
+  }
 }
 
 // Fallback initial data when offline or loading Firestore
