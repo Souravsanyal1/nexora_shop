@@ -4,6 +4,7 @@ import '../../models/product_model.dart';
 import '../../models/category_model.dart';
 import '../../models/cart_item_model.dart';
 import '../../models/order_model.dart';
+import '../../models/notification_model.dart';
 import 'cloudinary_service.dart';
 
 class FirestoreService {
@@ -13,6 +14,7 @@ class FirestoreService {
   CollectionReference get _productsRef => _db.collection('products');
   CollectionReference get _categoriesRef => _db.collection('categories');
   CollectionReference get _ordersRef => _db.collection('orders');
+  CollectionReference get _notificationsRef => _db.collection('notifications');
 
   /// Stream of real-time Products from Firestore
   Stream<List<ProductModel>> getProductsStream() {
@@ -208,6 +210,36 @@ class FirestoreService {
   Future<void> updateOrderStatus(String orderId, String newStatus) async {
     await _ordersRef.doc(orderId).update({
       'status': newStatus,
+    });
+  }
+
+  /// Stream of Notifications from Firestore
+  Stream<List<NotificationModel>> getNotificationsStream() {
+    return _notificationsRef.orderBy('createdAt', descending: true).snapshots().map((snapshot) {
+      return snapshot.docs.map((doc) {
+        final data = doc.data() as Map<String, dynamic>;
+        return NotificationModel(
+          id: doc.id,
+          title: data['title'] ?? '',
+          body: data['body'] ?? '',
+          imageUrl: data['imageUrl'],
+          type: data['type'] ?? 'promo',
+          timestamp: (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+          isRead: data['isRead'] ?? false,
+        );
+      }).toList();
+    });
+  }
+
+  /// Send Push / Broadcast Notification from Admin
+  Future<void> sendPushNotification(NotificationModel notification) async {
+    await _notificationsRef.doc(notification.id).set({
+      'title': notification.title,
+      'body': notification.body,
+      'imageUrl': notification.imageUrl,
+      'type': notification.type,
+      'createdAt': FieldValue.serverTimestamp(),
+      'isRead': false,
     });
   }
 

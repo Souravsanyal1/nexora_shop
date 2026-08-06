@@ -8,6 +8,7 @@ import '../../models/product_model.dart';
 import '../search/search_screen.dart';
 import '../product/product_detail_screen.dart';
 import '../category/categories_screen.dart';
+import '../notification/notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -69,8 +70,16 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.notifications_outlined),
-            onPressed: () {},
+            icon: Badge.count(
+              count: appState.unreadNotificationsCount,
+              isLabelVisible: appState.unreadNotificationsCount > 0,
+              child: const Icon(Icons.notifications_outlined),
+            ),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const NotificationScreen()),
+              );
+            },
           ),
           const SizedBox(width: 4),
         ],

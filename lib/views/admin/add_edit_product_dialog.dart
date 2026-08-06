@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../models/product_model.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/services/cloudinary_service.dart';
+import '../../core/services/media_service.dart';
 
 class AddEditProductDialog extends StatefulWidget {
   final ProductModel? product;
@@ -159,13 +161,24 @@ class _AddEditProductDialogState extends State<AddEditProductDialog> {
                 ),
                 const SizedBox(height: 12),
 
-                // Cloudinary Photo URL
+                // Cloudinary Photo URL with Camera & Gallery Picker
                 TextFormField(
                   controller: _imageUrlController,
-                  decoration: const InputDecoration(
-                    labelText: 'ছবি URL (Cloudinary optimized support)',
+                  decoration: InputDecoration(
+                    labelText: 'ছবি URL / আপলোড (Cloudinary Auto-Optimized)',
                     hintText: 'https://...',
-                    suffixIcon: Icon(Icons.photo_library_outlined),
+                    suffixIcon: IconButton(
+                      icon: const Icon(Icons.add_a_photo_outlined, color: AppColors.primary),
+                      tooltip: 'ক্যামেরা/গ্যালারি থেকে ছবি আপলোড করুন',
+                      onPressed: () async {
+                        final path = await MediaService.showImageSourcePicker(context);
+                        if (path != null) {
+                          setState(() {
+                            _imageUrlController.text = path;
+                          });
+                        }
+                      },
+                    ),
                   ),
                 ),
                 const SizedBox(height: 12),

@@ -51,6 +51,14 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
         ),
         backgroundColor: AppColors.primaryDark,
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.campaign, color: AppColors.secondary),
+            tooltip: 'পুশ নোটিফিকেশন পাঠান (Push Broadcast)',
+            onPressed: () => _showSendNotificationDialog(context, appState),
+          ),
+          const SizedBox(width: 8),
+        ],
         bottom: TabBar(
           controller: _tabController,
           isScrollable: true,
@@ -333,24 +341,23 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
       padding: const EdgeInsets.all(16.0),
       child: Column(
         children: [
-          // Filter Row
-          Row(
+          // Filter Wrap
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
             children: [
               const Text('স্ট্যাটাস ফিল্টার: ', style: TextStyle(fontWeight: FontWeight.bold)),
-              const SizedBox(width: 8),
-              Wrap(
-                spacing: 8,
-                children: ['All', 'Pending', 'Processing', 'Shipped', 'Delivered'].map((status) {
-                  final isSelected = _orderStatusFilter == status;
-                  return ChoiceChip(
-                    label: Text(status),
-                    selected: isSelected,
-                    onSelected: (val) {
-                      if (val) setState(() => _orderStatusFilter = status);
-                    },
-                  );
-                }).toList(),
-              ),
+              ...['All', 'Pending', 'Processing', 'Shipped', 'Delivered'].map((status) {
+                final isSelected = _orderStatusFilter == status;
+                return ChoiceChip(
+                  label: Text(status),
+                  selected: isSelected,
+                  onSelected: (val) {
+                    if (val) setState(() => _orderStatusFilter = status);
+                  },
+                );
+              }),
             ],
           ),
           const SizedBox(height: 16),
@@ -579,6 +586,82 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
             ],
           ),
           Text(value, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: color)),
+        ],
+      ),
+    );
+  }
+
+  void _showSendNotificationDialog(BuildContext context, AppStateProvider appState) {
+    final titleController = TextEditingController();
+    final bodyController = TextEditingController();
+    final imageController = TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Row(
+          children: [
+            Icon(Icons.campaign, color: AppColors.primary),
+            SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                'পুশ নোটিফিকেশন পাঠান',
+                style: TextStyle(fontSize: 16),
+              ),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: titleController,
+              decoration: const InputDecoration(
+                labelText: 'নোটিফিকেশনের শিরোনাম *',
+                hintText: 'উদা: ৫০% ছাড়ের মেগা ডিল! 🔥',
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: bodyController,
+              maxLines: 3,
+              decoration: const InputDecoration(
+                labelText: 'বার্তা/বিস্তারিত বিবরণ *',
+                hintText: 'উদা: পছন্দের জামা বা গ্যাজেট অর্ডার করুন এখনই...',
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: imageController,
+              decoration: const InputDecoration(
+                labelText: 'ছবি URL (Optional)',
+                hintText: 'https://images.unsplash.com/...',
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('বাতিল')),
+          ElevatedButton.icon(
+            icon: const Icon(Icons.send, size: 16),
+            label: const Text('সব ইউজারকে পাঠান'),
+            onPressed: () async {
+              if (titleController.text.trim().isNotEmpty && bodyController.text.trim().isNotEmpty) {
+                await appState.sendPushNotification(
+                  title: titleController.text.trim(),
+                  body: bodyController.text.trim(),
+                  imageUrl: imageController.text.trim().isNotEmpty ? imageController.text.trim() : null,
+                );
+                if (mounted) {
+                  Navigator.pop(context);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('পুশ নোটিফিকেশন সকল ইউজারের কাছে ব্রডকাস্ট করা হয়েছে! 🚀')),
+                  );
+                }
+              }
+            },
+          ),
         ],
       ),
     );

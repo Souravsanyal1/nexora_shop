@@ -9,8 +9,17 @@ import 'address_screen.dart';
 import '../admin/admin_dashboard_screen.dart';
 import '../auth/login_register_screen.dart';
 
-class ProfileScreen extends StatelessWidget {
+import '../../core/services/media_service.dart';
+
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  String? _avatarPath;
 
   @override
   Widget build(BuildContext context) {
@@ -34,31 +43,55 @@ class ProfileScreen extends StatelessWidget {
             Center(
               child: Column(
                 children: [
-                  Stack(
-                    children: [
-                      Container(
-                        width: 90,
-                        height: 90,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: AppColors.primaryLight,
-                          border: Border.all(color: AppColors.primary, width: 2),
-                        ),
-                        child: const Icon(Icons.person, size: 50, color: AppColors.primary),
-                      ),
-                      Positioned(
-                        bottom: 0,
-                        right: 0,
-                        child: Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: const BoxDecoration(
-                            color: AppColors.primary,
+                  GestureDetector(
+                    onTap: () async {
+                      final path = await MediaService.showImageSourcePicker(context);
+                      if (path != null) {
+                        setState(() {
+                          _avatarPath = path;
+                        });
+                        if (mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('প্রোফাইল ছবি সফলভাবে আপডেট করা হয়েছে!')),
+                          );
+                        }
+                      }
+                    },
+                    child: Stack(
+                      children: [
+                        Container(
+                          width: 90,
+                          height: 90,
+                          decoration: BoxDecoration(
                             shape: BoxShape.circle,
+                            color: AppColors.primaryLight,
+                            border: Border.all(color: AppColors.primary, width: 2),
                           ),
-                          child: const Icon(Icons.camera_alt, color: Colors.white, size: 14),
+                          child: _avatarPath != null
+                              ? ClipRRect(
+                                  borderRadius: BorderRadius.circular(45),
+                                  child: Image.network(
+                                    _avatarPath!,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, __, ___) => const Icon(Icons.person, size: 50, color: AppColors.primary),
+                                  ),
+                                )
+                              : const Icon(Icons.person, size: 50, color: AppColors.primary),
                         ),
-                      ),
-                    ],
+                        Positioned(
+                          bottom: 0,
+                          right: 0,
+                          child: Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: const BoxDecoration(
+                              color: AppColors.primary,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(Icons.camera_alt, color: Colors.white, size: 14),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 12),
                   const Text(

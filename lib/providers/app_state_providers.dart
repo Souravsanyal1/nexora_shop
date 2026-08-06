@@ -4,8 +4,10 @@ import '../models/product_model.dart';
 import '../models/category_model.dart';
 import '../models/cart_item_model.dart';
 import '../models/order_model.dart';
+import '../models/notification_model.dart';
 import '../core/services/firestore_service.dart';
 import '../core/services/cloudinary_service.dart';
+import '../core/services/notification_service.dart';
 
 class AppStateProvider extends ChangeNotifier {
   final FirestoreService _firestoreService = FirestoreService();
@@ -13,6 +15,7 @@ class AppStateProvider extends ChangeNotifier {
   StreamSubscription<List<ProductModel>>? _productsSub;
   StreamSubscription<List<CategoryModel>>? _categoriesSub;
   StreamSubscription<List<OrderModel>>? _ordersSub;
+  StreamSubscription<List<NotificationModel>>? _notificationsSub;
 
   // Real-time Lists with initial offline fallbacks
   List<ProductModel> _products = defaultProducts;
@@ -23,6 +26,10 @@ class AppStateProvider extends ChangeNotifier {
 
   List<OrderModel> _orders = [];
   List<OrderModel> get orders => List.unmodifiable(_orders);
+
+  List<NotificationModel> _notifications = [];
+  List<NotificationModel> get notifications => List.unmodifiable(_notifications);
+  int get unreadNotificationsCount => _notifications.where((n) => !n.isRead).length;
 
   // Theme state
   bool _isDarkMode = false;
@@ -69,6 +76,14 @@ class AppStateProvider extends ChangeNotifier {
       }, onError: (e) {
         debugPrint('Firestore orders stream error: $e');
       });
+
+      // Listen to Notifications in real-time
+      _notificationsSub = _firestoreService.getNotificationsStream().listen((notifList) {
+        _notifications = notifList;
+        notifyListeners();
+      }, onError: (e) {
+        debugPrint('Firestore notifications stream error: $e');
+      });
     } catch (e) {
       debugPrint('Firestore init error: $e');
     }
@@ -79,7 +94,37 @@ class AppStateProvider extends ChangeNotifier {
     _productsSub?.cancel();
     _categoriesSub?.cancel();
     _ordersSub?.cancel();
+    _notificationsSub?.cancel();
     super.dispose();
+  }
+
+  /// Admin Send Broadcast Push Notification
+  Future<void> sendPushNotification({
+    required String title,
+    required String body,
+    String? imageUrl,
+  }) async {
+    final newNotif = NotificationModel(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      title: title,
+      body: body,
+      imageUrl: imageUrl,
+      timestamp: DateTime.now(),
+    );
+    _notifications = [newNotif, ..._notifications];
+    notifyListeners();
+
+    try {
+      await _firestoreService.sendPushNotification(newNotif);
+      // Trigger system tray notification on device
+      await NotificationService().showNotification(
+        id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+        title: title,
+        body: body,
+      );
+    } catch (e) {
+      debugPrint('Send notification firestore error: $e');
+    }
   }
 
   // Cart state
@@ -196,6 +241,11 @@ class AppStateProvider extends ChangeNotifier {
   /// Real-Time Order Status Update (Admin command)
   Future<void> updateOrderStatus(String orderId, String newStatus) async {
     await _firestoreService.updateOrderStatus(orderId, newStatus);
+    await NotificationService().showNotification(
+      id: orderId.hashCode,
+      title: 'অর্ডার আপডেট 📦',
+      body: 'আপনার অর্ডারের স্ট্যাটাস পরিবর্তন হয়ে "$newStatus" হয়েছে।',
+    );
   }
 
   /// Real-Time Admin Product Add
