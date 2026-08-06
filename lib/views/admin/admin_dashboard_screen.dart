@@ -105,13 +105,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
           const SizedBox(height: 24),
 
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text('সাম্প্রতিক অর্ডারসমূহ (Real-Time)', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              const Expanded(
+                child: Text('সাম্প্রতিক অর্ডারসমূহ (Real-Time)', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              ),
+              const SizedBox(width: 8),
               ElevatedButton.icon(
                 onPressed: () => _tabController.animateTo(2),
-                icon: const Icon(Icons.launch, size: 16),
-                label: const Text('সব অর্ডার দেখুন'),
+                icon: const Icon(Icons.launch, size: 14),
+                label: const Text('সব অর্ডার'),
               ),
             ],
           ),
@@ -429,12 +431,14 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text('ক্যাটাগরি ও মডিউল সেটিংস', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              const Expanded(
+                child: Text('ক্যাটাগরি ও মডিউল সেটিংস', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              ),
+              const SizedBox(width: 8),
               ElevatedButton.icon(
                 icon: const Icon(Icons.add),
-                label: const Text('নতুন ক্যাটাগরি যোগ করুন'),
+                label: const Text('নতুন ক্যাটাগরি'),
                 onPressed: () {
                   showDialog(
                     context: context,
