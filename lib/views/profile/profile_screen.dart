@@ -12,6 +12,8 @@ import '../auth/login_register_screen.dart';
 
 import '../../core/services/media_service.dart';
 
+import '../widgets/animated_icon_widget.dart';
+
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
@@ -99,14 +101,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  const Text(
-                    'মোঃ আরিফুল ইসলাম',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  Text(
+                    appState.currentUser.name,
+                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    '+880 1712-345678 • ariful@nexora.com',
-                    style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                  Text(
+                    '${appState.currentUser.phone} • ${appState.currentUser.email}',
+                    style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
                   ),
                 ],
               ),
@@ -158,8 +160,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Column(
                 children: [
                   ListTile(
-                    leading: const Icon(Icons.receipt_long_outlined, color: AppColors.primary),
-                    title: const Text('আমার অর্ডারসমূহ'),
+                    leading: const AnimatedIconWidget(type: AnimatedIconType.success, size: 24),
+                    title: const Text('আমার অর্ডারসমূহ', style: TextStyle(fontWeight: FontWeight.w600)),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () {
                       Navigator.of(context).push(
@@ -169,8 +171,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   const Divider(height: 1),
                   ListTile(
-                    leading: const Icon(Icons.location_on_outlined, color: AppColors.primary),
-                    title: const Text(AppStrings.savedAddresses),
+                    leading: const AnimatedIconWidget(type: AnimatedIconType.delivery, size: 24),
+                    title: const Text(AppStrings.savedAddresses, style: TextStyle(fontWeight: FontWeight.w600)),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () {
                       Navigator.of(context).push(
@@ -180,8 +182,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   const Divider(height: 1),
                   ListTile(
-                    leading: const Icon(Icons.favorite_border, color: AppColors.primary),
-                    title: const Text(AppStrings.wishlist),
+                    leading: const AnimatedIconWidget(type: AnimatedIconType.heart, size: 24),
+                    title: const Text(AppStrings.wishlist, style: TextStyle(fontWeight: FontWeight.w600)),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () {
                       Navigator.of(context).push(
@@ -191,7 +193,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   const Divider(height: 1),
                   ListTile(
-                    leading: const Icon(Icons.admin_panel_settings_outlined, color: AppColors.secondary),
+                    leading: const AnimatedIconWidget(type: AnimatedIconType.sparkle, size: 24),
                     title: const Text(
                       AppStrings.adminDashboard,
                       style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.secondary),

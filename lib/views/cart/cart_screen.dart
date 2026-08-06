@@ -7,6 +7,8 @@ import '../../providers/app_state_providers.dart';
 import '../checkout/checkout_screen.dart';
 import '../main_layout.dart';
 
+import '../widgets/animated_icon_widget.dart';
+
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
 
@@ -32,11 +34,11 @@ class _CartScreenState extends State<CartScreen> {
             children: [
               Container(
                 padding: const EdgeInsets.all(24),
-                decoration: const BoxDecoration(
-                  color: AppColors.primaryLight,
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.shopping_cart_outlined, size: 80, color: AppColors.primary),
+                child: const AnimatedIconWidget(type: AnimatedIconType.cart, size: 75),
               ),
               const SizedBox(height: 24),
               const Text(

@@ -98,9 +98,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'মোঃ আরিফুল ইসলাম (বাসা)',
-                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                          Text(
+                            '${appState.currentUser.name} (বাসা)',
+                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                           ),
                           const SizedBox(height: 4),
                           Text(
@@ -112,7 +112,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'ফোন: +880 1712-345678',
+                            'ফোন: ${appState.currentUser.phone}',
                             style: TextStyle(
                               fontSize: 12,
                               color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.75),

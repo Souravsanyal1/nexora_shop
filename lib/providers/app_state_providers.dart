@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../models/user_model.dart';
 import '../models/product_model.dart';
 import '../models/category_model.dart';
 import '../models/cart_item_model.dart';
@@ -13,6 +14,47 @@ import '../core/services/location_service.dart';
 class AppStateProvider extends ChangeNotifier {
   final FirestoreService _firestoreService = FirestoreService();
   final LocationService _locationService = LocationService();
+
+  // User Profile State
+  UserModel _currentUser = UserModel(
+    name: 'মোঃ আরিফুল ইসলাম',
+    email: 'ariful@nexora.com',
+    phone: '+880 1712-345678',
+  );
+  UserModel get currentUser => _currentUser;
+
+  void updateUserProfile({
+    String? name,
+    String? email,
+    String? phone,
+    String? profileImage,
+  }) {
+    _currentUser = _currentUser.copyWith(
+      name: name,
+      email: email,
+      phone: phone,
+      profileImage: profileImage,
+    );
+    notifyListeners();
+  }
+
+  void loginOrRegisterUser({
+    String? name,
+    String? email,
+    String? phone,
+  }) {
+    final newName = (name != null && name.trim().isNotEmpty) ? name.trim() : _currentUser.name;
+    final newEmail = (email != null && email.trim().isNotEmpty) ? email.trim() : _currentUser.email;
+    final newPhone = (phone != null && phone.trim().isNotEmpty) ? phone.trim() : _currentUser.phone;
+
+    _currentUser = UserModel(
+      name: newName,
+      email: newEmail,
+      phone: newPhone,
+      profileImage: _currentUser.profileImage,
+    );
+    notifyListeners();
+  }
 
   StreamSubscription<List<ProductModel>>? _productsSub;
   StreamSubscription<List<CategoryModel>>? _categoriesSub;

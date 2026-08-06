@@ -4,6 +4,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/constants/app_strings.dart';
 import '../../providers/app_state_providers.dart';
 import '../search/search_screen.dart';
+import '../widgets/animated_icon_widget.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -17,14 +18,14 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
 
   IconData _getSubcategoryIcon(String sub) {
     final lower = sub.toLowerCase();
-    if (lower.contains('স্মার্টফোন') || lower.contains('ফোন') || lower.contains('phone')) {
+    if (lower.contains('হেডফোন') || lower.contains('headphone')) {
+      return Icons.headphones_rounded;
+    } else if (lower.contains('স্মার্টফোন') || lower.contains('ফোন') || lower.contains('phone')) {
       return Icons.smartphone_rounded;
     } else if (lower.contains('ল্যাপটপ') || lower.contains('laptop')) {
       return Icons.laptop_mac_rounded;
     } else if (lower.contains('ওয়াচ') || lower.contains('watch')) {
       return Icons.watch_rounded;
-    } else if (lower.contains('হেডফোন') || lower.contains('headphone')) {
-      return Icons.headphones_rounded;
     } else if (lower.contains('ক্যামেরা') || lower.contains('camera')) {
       return Icons.camera_alt_rounded;
     } else if (lower.contains('শার্ট') || lower.contains('shirt')) {
@@ -201,7 +202,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                               color: AppColors.primary.withValues(alpha: 0.12),
                                               shape: BoxShape.circle,
                                             ),
-                                            child: Icon(subIcon, color: AppColors.primary, size: 28),
+                                            child: subIcon == Icons.headphones_rounded
+                                                ? const AnimatedIconWidget(type: AnimatedIconType.sparkle, size: 28)
+                                                : Icon(subIcon, color: AppColors.primary, size: 28),
                                           ),
                                           const SizedBox(height: 10),
                                           Text(

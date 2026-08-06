@@ -38,6 +38,23 @@ class NotificationService {
     }
   }
 
+  /// Explicitly request push notification permissions from native OS
+  Future<bool> requestPermission() async {
+    await init();
+    try {
+      final androidImplementation =
+          _notificationsPlugin.resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>();
+      if (androidImplementation != null) {
+        final granted = await androidImplementation.requestNotificationsPermission();
+        return granted ?? true;
+      }
+    } catch (e) {
+      debugPrint('Notification permission request error: $e');
+    }
+    return true;
+  }
+
   Future<void> showNotification({
     required int id,
     required String title,

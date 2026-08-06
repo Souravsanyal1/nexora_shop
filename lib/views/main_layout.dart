@@ -9,6 +9,7 @@ import 'cart/cart_screen.dart';
 import 'orders/orders_screen.dart';
 import 'profile/profile_screen.dart';
 import 'widgets/animated_icon_widget.dart';
+import '../core/services/native_permission_service.dart';
 
 class MainLayout extends StatefulWidget {
   final int initialIndex;
@@ -25,6 +26,9 @@ class _MainLayoutState extends State<MainLayout> {
   void initState() {
     super.initState();
     _currentIndex = widget.initialIndex;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      NativePermissionService.requestAppPermissions();
+    });
   }
 
   final List<Widget> _screens = const [
@@ -51,13 +55,13 @@ class _MainLayoutState extends State<MainLayout> {
         unselectedItemColor: AppColors.textHint,
         items: [
           const BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined),
-            activeIcon: AnimatedIconWidget(type: AnimatedIconType.sparkle, size: 24),
+            icon: AnimatedIconWidget(type: AnimatedIconType.sparkle, size: 22, color: Colors.grey),
+            activeIcon: AnimatedIconWidget(type: AnimatedIconType.sparkle, size: 26),
             label: AppStrings.navHome,
           ),
           const BottomNavigationBarItem(
-            icon: Icon(Icons.grid_view_outlined),
-            activeIcon: AnimatedIconWidget(type: AnimatedIconType.category, size: 24),
+            icon: AnimatedIconWidget(type: AnimatedIconType.category, size: 22, color: Colors.grey),
+            activeIcon: AnimatedIconWidget(type: AnimatedIconType.category, size: 26),
             label: AppStrings.navCategories,
           ),
           BottomNavigationBarItem(
@@ -65,24 +69,24 @@ class _MainLayoutState extends State<MainLayout> {
               isLabelVisible: cartCount > 0,
               label: Text('$cartCount', style: const TextStyle(color: Colors.white, fontSize: 10)),
               backgroundColor: AppColors.secondary,
-              child: const Icon(Icons.shopping_cart_outlined),
+              child: const AnimatedIconWidget(type: AnimatedIconType.cart, size: 22, color: Colors.grey),
             ),
             activeIcon: Badge(
               isLabelVisible: cartCount > 0,
               label: Text('$cartCount', style: const TextStyle(color: Colors.white, fontSize: 10)),
               backgroundColor: AppColors.secondary,
-              child: const AnimatedIconWidget(type: AnimatedIconType.cart, size: 24),
+              child: const AnimatedIconWidget(type: AnimatedIconType.cart, size: 26),
             ),
             label: AppStrings.navCart,
           ),
           const BottomNavigationBarItem(
-            icon: Icon(Icons.receipt_long_outlined),
-            activeIcon: AnimatedIconWidget(type: AnimatedIconType.success, size: 24),
+            icon: AnimatedIconWidget(type: AnimatedIconType.success, size: 22, color: Colors.grey),
+            activeIcon: AnimatedIconWidget(type: AnimatedIconType.success, size: 26),
             label: AppStrings.navOrders,
           ),
           const BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline),
-            activeIcon: AnimatedIconWidget(type: AnimatedIconType.heart, size: 24),
+            icon: AnimatedIconWidget(type: AnimatedIconType.heart, size: 22, color: Colors.grey),
+            activeIcon: AnimatedIconWidget(type: AnimatedIconType.heart, size: 26),
             label: AppStrings.navProfile,
           ),
         ],

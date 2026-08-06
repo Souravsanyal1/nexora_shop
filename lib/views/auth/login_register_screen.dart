@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../providers/app_state_providers.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/constants/app_strings.dart';
 import '../main_layout.dart';
+import '../widgets/animated_icon_widget.dart';
 
 class LoginRegisterScreen extends StatefulWidget {
   const LoginRegisterScreen({super.key});
@@ -21,25 +24,34 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               Center(
                 child: Container(
-                  padding: const EdgeInsets.all(16),
+                  width: 100,
+                  height: 100,
                   decoration: BoxDecoration(
-                    color: AppColors.primaryLight,
-                    borderRadius: BorderRadius.circular(20),
+                    color: AppColors.primary.withValues(alpha: 0.12),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primary.withValues(alpha: 0.1),
+                        blurRadius: 16,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
                   ),
-                  child: const Icon(
-                    Icons.shopping_bag_outlined,
-                    size: 48,
-                    color: AppColors.primary,
+                  child: const Center(
+                    child: AnimatedIconWidget(
+                      type: AnimatedIconType.cart,
+                      size: 48,
+                    ),
                   ),
                 ),
               ),
@@ -47,10 +59,10 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen> {
               Center(
                 child: Text(
                   _isLogin ? AppStrings.loginTitle : 'নতুন অ্যাকাউন্ট তৈরি করুন',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.textPrimary,
+                    color: Theme.of(context).textTheme.titleLarge?.color,
                   ),
                 ),
               ),
@@ -58,9 +70,9 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen> {
               Center(
                 child: Text(
                   _isLogin ? AppStrings.loginSubtitle : 'নেক্সোরা শপে কেনাকাটার জন্য আপনার তথ্য দিন',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
-                    color: AppColors.textSecondary,
+                    color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.75),
                   ),
                 ),
               ),
@@ -127,26 +139,64 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen> {
                 ),
               ],
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 28),
 
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => const MainLayout()),
-                  );
-                },
-                child: Text(_isLogin ? AppStrings.login : AppStrings.signup),
+              // Full Width Primary Button
+              SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    elevation: 3,
+                  ),
+                  icon: Icon(_isLogin ? Icons.login_rounded : Icons.person_add_rounded, color: Colors.white),
+                  label: Text(
+                    _isLogin ? AppStrings.login : AppStrings.signup,
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                  ),
+                  onPressed: () {
+                    context.read<AppStateProvider>().loginOrRegisterUser(
+                          name: _nameController.text,
+                          email: _emailController.text,
+                          phone: _phoneController.text,
+                        );
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(builder: (_) => const MainLayout()),
+                    );
+                  },
+                ),
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
 
-              OutlinedButton(
-                onPressed: () {
-                  Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => const MainLayout()),
-                  );
-                },
-                child: const Text('গেস্ট হিসেবে প্রবেশ করুন'),
+              // Full Width Guest Button
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    side: const BorderSide(color: AppColors.primary, width: 1.5),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  icon: const Icon(Icons.person_outline_rounded, color: AppColors.primary, size: 20),
+                  label: const Text(
+                    'গেস্ট হিসেবে প্রবেশ করুন',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.primary),
+                  ),
+                  onPressed: () {
+                    context.read<AppStateProvider>().loginOrRegisterUser(
+                          name: 'গেস্ট ইউজার',
+                          email: 'guest@nexora.com',
+                          phone: '+880 1700-000000',
+                        );
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(builder: (_) => const MainLayout()),
+                    );
+                  },
+                ),
               ),
 
               const SizedBox(height: 32),
@@ -164,18 +214,30 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen> {
 
               const SizedBox(height: 24),
 
-              // Social Login Button
-              OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  side: BorderSide(color: Colors.grey.shade300),
+              // Full Width Google Sign-In Button
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    side: BorderSide(color: Colors.grey.shade300),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  icon: const Icon(Icons.g_mobiledata_rounded, size: 32, color: Colors.red),
+                  label: Text(
+                    'Google দিয়ে সাইন ইন করুন',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: Theme.of(context).textTheme.bodyLarge?.color,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(builder: (_) => const MainLayout()),
+                    );
+                  },
                 ),
-                onPressed: () {
-                  Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => const MainLayout()),
-                  );
-                },
-                icon: const Icon(Icons.g_mobiledata_rounded, size: 28, color: Colors.red),
-                label: const Text('Google দিয়ে সাইন ইন করুন', style: TextStyle(color: AppColors.textPrimary)),
               ),
 
               const SizedBox(height: 24),
@@ -186,7 +248,7 @@ class _LoginRegisterScreenState extends State<LoginRegisterScreen> {
                   children: [
                     Text(
                       _isLogin ? AppStrings.dontHaveAccount : AppStrings.alreadyHaveAccount,
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.75)),
                     ),
                     GestureDetector(
                       onTap: () {

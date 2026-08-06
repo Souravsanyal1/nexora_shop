@@ -5,6 +5,8 @@ import '../../core/constants/app_strings.dart';
 import '../../providers/app_state_providers.dart';
 import 'order_detail_screen.dart';
 
+import '../widgets/animated_icon_widget.dart';
+
 class OrdersScreen extends StatefulWidget {
   const OrdersScreen({super.key});
 
@@ -51,7 +53,7 @@ class _OrdersScreenState extends State<OrdersScreen> with SingleTickerProviderSt
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.receipt_long_outlined, size: 80, color: Colors.grey.shade400),
+                  const AnimatedIconWidget(type: AnimatedIconType.success, size: 75),
                   const SizedBox(height: 16),
                   const Text('আপনার কোনো সক্রিয় অর্ডার নেই', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 ],
