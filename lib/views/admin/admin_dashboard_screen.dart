@@ -41,13 +41,20 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
           children: [
             Icon(Icons.admin_panel_settings, color: Colors.white),
             SizedBox(width: 8),
-            Text('নেক্সোরা শপ — সেন্ট্রাল অ্যাডমিন ওয়েব কন্ট্রোল'),
+            Expanded(
+              child: Text(
+                'নেক্সোরা শপ — অ্যাডমিন ওয়েব কন্ট্রোল',
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ],
         ),
         backgroundColor: AppColors.primaryDark,
         foregroundColor: Colors.white,
         bottom: TabBar(
           controller: _tabController,
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
           indicatorColor: AppColors.secondary,
           indicatorWeight: 3,
           labelColor: Colors.white,
