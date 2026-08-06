@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../main_layout.dart';
 import '../auth/login_register_screen.dart';
+import '../widgets/animated_icon_widget.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -16,17 +17,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   final List<Map<String, dynamic>> _slides = [
     {
-      'icon': Icons.shopping_cart_checkout_rounded,
+      'type': AnimatedIconType.cart,
       'title': 'সবকিছু এক ঠিকানায়',
       'description': 'হাজারো ক্যাটাগরির সেরা প্রিমিয়াম পণ্য সহজে খুঁজুন, অর্ডার করুন এবং চমৎকার ডিসকাউন্ট উপভোগ করুন।',
     },
     {
-      'icon': Icons.account_balance_wallet_rounded,
+      'type': AnimatedIconType.sparkle,
       'title': 'সহজ ও নিরাপদ পেমেন্ট',
       'description': 'বিকাশ, নগদ, ডেবিট/ক্রেডিট কার্ড কিংবা ক্যাশ অন ডেলিভারির মাধ্যমে একদম নিরাপদে পেমেন্ট করুন।',
     },
     {
-      'icon': Icons.local_shipping_rounded,
+      'type': AnimatedIconType.delivery,
       'title': 'সারাদেশে দ্রুততম ডেলিভারি',
       'description': 'অর্ডার দেওয়ার পর অতি দ্রুত আপনার দোরগোড়ায় পণ্য পৌঁছে দেওয়া হবে। রিয়েল-টাইম ট্র্যাকিং সুবিধা সহ।',
     },
@@ -35,28 +36,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pushReplacement(
-                MaterialPageRoute(builder: (_) => const MainLayout()),
-              );
-            },
-            child: const Text(
-              'স্কিপ',
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 15, fontWeight: FontWeight.w600),
-            ),
-          ),
-          const SizedBox(width: 8),
-        ],
-      ),
       body: SafeArea(
         child: Column(
           children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Align(
+                alignment: Alignment.topRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(builder: (_) => const MainLayout()),
+                    );
+                  },
+                  child: const Text(
+                    'স্কিপ',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+            ),
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
@@ -74,34 +73,35 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Container(
-                          width: 160,
-                          height: 160,
+                          width: 170,
+                          height: 170,
                           decoration: BoxDecoration(
-                            color: AppColors.primaryLight,
+                            color: AppColors.primary.withValues(alpha: 0.1),
                             shape: BoxShape.circle,
                           ),
-                          child: Icon(
-                            slide['icon'] as IconData,
-                            size: 80,
-                            color: AppColors.primary,
+                          child: Center(
+                            child: AnimatedIconWidget(
+                              type: slide['type'] as AnimatedIconType,
+                              size: 75,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 40),
                         Text(
                           slide['title'] as String,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.textPrimary,
+                            color: Theme.of(context).textTheme.titleLarge?.color,
                           ),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 16),
                         Text(
                           slide['description'] as String,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
-                            color: AppColors.textSecondary,
+                            color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.75),
                             height: 1.5,
                           ),
                           textAlign: TextAlign.center,

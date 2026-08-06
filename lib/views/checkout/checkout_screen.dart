@@ -4,6 +4,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/constants/app_strings.dart';
 import '../../providers/app_state_providers.dart';
 import 'order_success_screen.dart';
+import '../widgets/location_picker_screen.dart';
 
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
@@ -31,11 +32,54 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Delivery Address Card
-            const Text(
-              AppStrings.deliveryAddress,
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  AppStrings.deliveryAddress,
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+                Row(
+                  children: [
+                    TextButton.icon(
+                      onPressed: () async {
+                        final result = await Navigator.of(context).push<Map<String, dynamic>>(
+                          MaterialPageRoute(builder: (_) => const LocationPickerScreen()),
+                        );
+                        if (result != null && result['address'] != null) {
+                          setState(() {
+                            _selectedAddress = result['address'] as String;
+                          });
+                          appState.updateUserLocation(result['address'] as String);
+                        }
+                      },
+                      icon: const Icon(Icons.map_rounded, size: 16, color: AppColors.primary),
+                      label: const Text('ম্যাপ 🗺️', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                    ),
+                    TextButton.icon(
+                      onPressed: () async {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('লাইভ জিপিএস অবস্থান নির্ণয় করা হচ্ছে... 📍')),
+                        );
+                        await appState.fetchAndUpdateUserLocation();
+                        setState(() {
+                          _selectedAddress = appState.userLocation;
+                        });
+                      },
+                      icon: appState.isFetchingLocation
+                          ? const SizedBox(
+                              width: 14,
+                              height: 14,
+                              child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary),
+                            )
+                          : const Icon(Icons.my_location_rounded, size: 16, color: AppColors.primary),
+                      label: const Text('জিপিএস 📍', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                    ),
+                  ],
+                ),
+              ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 4),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
@@ -43,8 +87,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   children: [
                     Container(
                       padding: const EdgeInsets.all(10),
-                      decoration: const BoxDecoration(
-                        color: AppColors.primaryLight,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.12),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(Icons.location_on, color: AppColors.primary),
@@ -61,19 +105,21 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           const SizedBox(height: 4),
                           Text(
                             _selectedAddress,
-                            style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.75),
+                            ),
                           ),
                           const SizedBox(height: 2),
-                          const Text(
+                          Text(
                             'ফোন: +880 1712-345678',
-                            style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.75),
+                            ),
                           ),
                         ],
                       ),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.edit_outlined, color: AppColors.primary),
-                      onPressed: () {},
                     ),
                   ],
                 ),

@@ -5,12 +5,14 @@ import 'firebase_options.dart';
 import 'core/theme/app_theme.dart';
 import 'providers/app_state_providers.dart';
 import 'views/splash/splash_screen.dart';
+import 'core/services/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  await NotificationService().init();
   runApp(
     ChangeNotifierProvider(
       create: (_) => AppStateProvider(),

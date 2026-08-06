@@ -190,13 +190,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     },
                   ),
                   const Divider(height: 1),
-                  SwitchListTile(
-                    secondary: const Icon(Icons.dark_mode_outlined, color: AppColors.primary),
-                    title: const Text(AppStrings.darkMode),
-                    value: appState.isDarkMode,
-                    onChanged: (val) => appState.toggleTheme(),
-                  ),
-                  const Divider(height: 1),
                   ListTile(
                     leading: const Icon(Icons.admin_panel_settings_outlined, color: AppColors.secondary),
                     title: const Text(

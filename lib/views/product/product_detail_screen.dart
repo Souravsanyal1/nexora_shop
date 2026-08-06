@@ -358,10 +358,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       bottomSheet: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).cardColor,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.15),
               blurRadius: 10,
               offset: const Offset(0, -3),
             ),
@@ -370,36 +370,60 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         child: Row(
           children: [
             Expanded(
-              child: OutlinedButton(
-                onPressed: () {
-                  appState.addToCart(
-                    widget.product,
-                    color: _selectedColor,
-                    size: _selectedSize,
-                    quantity: _quantity,
-                  );
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('কার্টে যোগ করা হয়েছে!')),
-                  );
-                },
-                child: const Text(AppStrings.addToCart),
+              child: SizedBox(
+                height: 50,
+                child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    side: const BorderSide(color: AppColors.primary, width: 1.8),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  icon: const Icon(Icons.add_shopping_cart_rounded, color: AppColors.primary, size: 20),
+                  onPressed: () {
+                    appState.addToCart(
+                      widget.product,
+                      color: _selectedColor,
+                      size: _selectedSize,
+                      quantity: _quantity,
+                    );
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('কার্টে যোগ করা হয়েছে! 🛒')),
+                    );
+                  },
+                  label: const Text(
+                    AppStrings.addToCart,
+                    style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary, fontSize: 14),
+                  ),
+                ),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: ElevatedButton(
-                onPressed: () {
-                  appState.addToCart(
-                    widget.product,
-                    color: _selectedColor,
-                    size: _selectedSize,
-                    quantity: _quantity,
-                  );
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const CheckoutScreen()),
-                  );
-                },
-                child: const Text(AppStrings.buyNow),
+              child: SizedBox(
+                height: 50,
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    elevation: 3,
+                  ),
+                  icon: const Icon(Icons.flash_on_rounded, color: Colors.white, size: 20),
+                  onPressed: () {
+                    appState.addToCart(
+                      widget.product,
+                      color: _selectedColor,
+                      size: _selectedSize,
+                      quantity: _quantity,
+                    );
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const CheckoutScreen()),
+                    );
+                  },
+                  label: const Text(
+                    AppStrings.buyNow,
+                    style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 14),
+                  ),
+                ),
               ),
             ),
           ],

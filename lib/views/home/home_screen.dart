@@ -9,6 +9,8 @@ import '../search/search_screen.dart';
 import '../product/product_detail_screen.dart';
 import '../category/categories_screen.dart';
 import '../notification/notification_screen.dart';
+import '../widgets/animated_icon_widget.dart';
+import '../widgets/location_picker_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -48,25 +50,48 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 16,
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: AppColors.primaryLight,
-                borderRadius: BorderRadius.circular(10),
+        title: GestureDetector(
+          onTap: () async {
+            final result = await Navigator.of(context).push<Map<String, dynamic>>(
+              MaterialPageRoute(builder: (_) => const LocationPickerScreen()),
+            );
+            if (result != null && result['address'] != null) {
+              appState.updateUserLocation(result['address'] as String);
+            }
+          },
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: appState.isFetchingLocation
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary),
+                      )
+                    : const AnimatedIconWidget(type: AnimatedIconType.delivery, size: 20),
               ),
-              child: const Icon(Icons.location_on_outlined, color: AppColors.primary, size: 20),
-            ),
-            const SizedBox(width: 8),
-            const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('ডেলিভারি ঠিকানা', style: TextStyle(fontSize: 10, color: AppColors.textHint)),
-                Text('ধানমন্ডি, ঢাকা', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
-              ],
-            ),
-          ],
+              const SizedBox(width: 8),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('ডেলিভারি ঠিকানা 📍', style: TextStyle(fontSize: 10, color: AppColors.textHint)),
+                  Text(
+                    appState.userLocation,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).textTheme.titleMedium?.color,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
         actions: [
           IconButton(
@@ -231,9 +256,15 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    AppStrings.categoriesTitle,
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                  const Row(
+                    children: [
+                      AnimatedIconWidget(type: AnimatedIconType.category, size: 22),
+                      SizedBox(width: 8),
+                      Text(
+                        AppStrings.categoriesTitle,
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      ),
+                    ],
                   ),
                   GestureDetector(
                     onTap: () {
@@ -275,13 +306,32 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Column(
                       children: [
                         Container(
-                          height: 60,
-                          width: 60,
+                          height: 62,
+                          width: 62,
                           decoration: BoxDecoration(
-                            color: AppColors.primaryLight,
-                            borderRadius: BorderRadius.circular(16),
+                            color: Theme.of(context).cardColor,
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(color: AppColors.primary.withValues(alpha: 0.25)),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.primary.withValues(alpha: 0.08),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
                           ),
-                          child: Icon(cat.icon, color: AppColors.primary, size: 28),
+                          child: Center(
+                            child: AnimatedIconWidget(
+                              type: index == 0
+                                  ? AnimatedIconType.sparkle
+                                  : index == 1
+                                      ? AnimatedIconType.heart
+                                      : index == 2
+                                          ? AnimatedIconType.delivery
+                                          : AnimatedIconType.cart,
+                              size: 26,
+                            ),
+                          ),
                         ),
                         const SizedBox(height: 6),
                         Text(
@@ -308,11 +358,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.local_fire_department_rounded, color: AppColors.secondary),
-                      const SizedBox(width: 6),
+                      const AnimatedIconWidget(type: AnimatedIconType.fire, size: 24),
+                      const SizedBox(width: 8),
                       const Text(
                         AppStrings.trendingProducts,
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                       ),
                     ],
                   ),

@@ -12,26 +12,30 @@ class NotificationService {
   Future<void> init() async {
     if (_isInitialized) return;
 
-    const AndroidInitializationSettings androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
-    const DarwinInitializationSettings iosSettings = DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
-    );
+    try {
+      const AndroidInitializationSettings androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
+      const DarwinInitializationSettings iosSettings = DarwinInitializationSettings(
+        requestAlertPermission: true,
+        requestBadgePermission: true,
+        requestSoundPermission: true,
+      );
 
-    const InitializationSettings settings = InitializationSettings(
-      android: androidSettings,
-      iOS: iosSettings,
-    );
+      const InitializationSettings settings = InitializationSettings(
+        android: androidSettings,
+        iOS: iosSettings,
+      );
 
-    await _notificationsPlugin.initialize(
-      settings,
-      onDidReceiveNotificationResponse: (NotificationResponse response) {
-        debugPrint('Notification clicked with payload: ${response.payload}');
-      },
-    );
+      await _notificationsPlugin.initialize(
+        settings,
+        onDidReceiveNotificationResponse: (NotificationResponse response) {
+          debugPrint('Notification clicked with payload: ${response.payload}');
+        },
+      );
 
-    _isInitialized = true;
+      _isInitialized = true;
+    } catch (e) {
+      debugPrint('NotificationService init error (graceful fallback): $e');
+    }
   }
 
   Future<void> showNotification({
@@ -40,7 +44,11 @@ class NotificationService {
     required String body,
     String? payload,
   }) async {
-    await init();
+    if (!_isInitialized) {
+      await init();
+    }
+
+    if (!_isInitialized) return;
 
     const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
       'nexora_shop_channel',
@@ -59,7 +67,7 @@ class NotificationService {
     try {
       await _notificationsPlugin.show(id, title, body, details, payload: payload);
     } catch (e) {
-      debugPrint('Local notification error: $e');
+      debugPrint('Local notification show error: $e');
     }
   }
 }

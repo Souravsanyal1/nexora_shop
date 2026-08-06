@@ -602,10 +602,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
       builder: (_) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.campaign, color: AppColors.primary),
             SizedBox(width: 8),
-            Expanded(
+            Flexible(
               child: Text(
                 'পুশ নোটিফিকেশন পাঠান',
                 style: TextStyle(fontSize: 16),
@@ -613,46 +614,51 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
             ),
           ],
         ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: titleController,
-              decoration: const InputDecoration(
-                labelText: 'নোটিফিকেশনের শিরোনাম *',
-                hintText: 'উদা: ৫০% ছাড়ের মেগা ডিল! 🔥',
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: bodyController,
-              maxLines: 3,
-              decoration: const InputDecoration(
-                labelText: 'বার্তা/বিস্তারিত বিবরণ *',
-                hintText: 'উদা: পছন্দের জামা বা গ্যাজেট অর্ডার করুন এখনই...',
-              ),
-            ),
-            const SizedBox(height: 12),
-            StatefulBuilder(
-              builder: (ctx, setDialogState) {
-                return MediaUploadBox(
-                  title: 'নোটিফিকেশন ব্যানার/ছবি আপলোড (Optional)',
-                  hintText: 'Drag and Drop promo image or tap to Browse',
-                  currentMediaUrl: imageController.text.isNotEmpty ? imageController.text : null,
-                  onMediaSelected: (path) {
-                    setDialogState(() {
-                      imageController.text = path;
-                    });
+        content: SizedBox(
+          width: 400,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: titleController,
+                  decoration: const InputDecoration(
+                    labelText: 'নোটিফিকেশনের শিরোনাম *',
+                    hintText: 'উদা: ৫০% ছাড়ের মেগা ডিল! 🔥',
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: bodyController,
+                  maxLines: 3,
+                  decoration: const InputDecoration(
+                    labelText: 'বার্তা/বিস্তারিত বিবরণ *',
+                    hintText: 'উদা: পছন্দের জামা বা গ্যাজেট অর্ডার করুন এখনই...',
+                  ),
+                ),
+                const SizedBox(height: 12),
+                StatefulBuilder(
+                  builder: (ctx, setDialogState) {
+                    return MediaUploadBox(
+                      title: 'নোটিফিকেশন ব্যানার/ছবি আপলোড (Optional)',
+                      hintText: 'Drag and Drop promo image or tap to Browse',
+                      currentMediaUrl: imageController.text.isNotEmpty ? imageController.text : null,
+                      onMediaSelected: (path) {
+                        setDialogState(() {
+                          imageController.text = path;
+                        });
+                      },
+                      onMediaRemoved: () {
+                        setDialogState(() {
+                          imageController.text = '';
+                        });
+                      },
+                    );
                   },
-                  onMediaRemoved: () {
-                    setDialogState(() {
-                      imageController.text = '';
-                    });
-                  },
-                );
-              },
+                ),
+              ],
             ),
-          ],
+          ),
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: const Text('বাতিল')),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/constants/app_strings.dart';
 import '../onboarding/onboarding_screen.dart';
+import '../widgets/animated_icon_widget.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -91,10 +92,11 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                       )
                     ],
                   ),
-                  child: const Icon(
-                    Icons.shopping_bag_outlined,
-                    size: 60,
-                    color: AppColors.primary,
+                  child: const Center(
+                    child: AnimatedIconWidget(
+                      type: AnimatedIconType.cart,
+                      size: 64,
+                    ),
                   ),
                 ),
               ),

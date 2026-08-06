@@ -8,6 +8,7 @@ import 'category/categories_screen.dart';
 import 'cart/cart_screen.dart';
 import 'orders/orders_screen.dart';
 import 'profile/profile_screen.dart';
+import 'widgets/animated_icon_widget.dart';
 
 class MainLayout extends StatefulWidget {
   final int initialIndex;
@@ -51,12 +52,12 @@ class _MainLayoutState extends State<MainLayout> {
         items: [
           const BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),
-            activeIcon: Icon(Icons.home_rounded),
+            activeIcon: AnimatedIconWidget(type: AnimatedIconType.sparkle, size: 24),
             label: AppStrings.navHome,
           ),
           const BottomNavigationBarItem(
             icon: Icon(Icons.grid_view_outlined),
-            activeIcon: Icon(Icons.grid_view_rounded),
+            activeIcon: AnimatedIconWidget(type: AnimatedIconType.category, size: 24),
             label: AppStrings.navCategories,
           ),
           BottomNavigationBarItem(
@@ -70,18 +71,18 @@ class _MainLayoutState extends State<MainLayout> {
               isLabelVisible: cartCount > 0,
               label: Text('$cartCount', style: const TextStyle(color: Colors.white, fontSize: 10)),
               backgroundColor: AppColors.secondary,
-              child: const Icon(Icons.shopping_cart_rounded),
+              child: const AnimatedIconWidget(type: AnimatedIconType.cart, size: 24),
             ),
             label: AppStrings.navCart,
           ),
           const BottomNavigationBarItem(
             icon: Icon(Icons.receipt_long_outlined),
-            activeIcon: Icon(Icons.receipt_long_rounded),
+            activeIcon: AnimatedIconWidget(type: AnimatedIconType.success, size: 24),
             label: AppStrings.navOrders,
           ),
           const BottomNavigationBarItem(
             icon: Icon(Icons.person_outline),
-            activeIcon: Icon(Icons.person_rounded),
+            activeIcon: AnimatedIconWidget(type: AnimatedIconType.heart, size: 24),
             label: AppStrings.navProfile,
           ),
         ],

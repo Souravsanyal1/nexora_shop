@@ -182,11 +182,11 @@ class _CartScreenState extends State<CartScreen> {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).cardColor,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
+                  color: Colors.black.withValues(alpha: 0.15),
                   blurRadius: 10,
                   offset: const Offset(0, -4),
                 ),
@@ -210,14 +210,18 @@ class _CartScreenState extends State<CartScreen> {
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         minimumSize: const Size(100, 48),
-                        backgroundColor: _isPromoApplied ? AppColors.success : AppColors.secondary,
+                        backgroundColor: _isPromoApplied ? AppColors.success : AppColors.primary,
+                        foregroundColor: Colors.white,
                       ),
                       onPressed: () {
                         setState(() {
                           _isPromoApplied = !_isPromoApplied;
                         });
                       },
-                      child: Text(_isPromoApplied ? 'প্রযুক্ত' : AppStrings.applyPromo),
+                      child: Text(
+                        _isPromoApplied ? 'প্রযুক্ত' : AppStrings.applyPromo,
+                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                      ),
                     ),
                   ],
                 ),
@@ -227,7 +231,7 @@ class _CartScreenState extends State<CartScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(AppStrings.subtotal, style: TextStyle(color: AppColors.textSecondary)),
+                    Text(AppStrings.subtotal, style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7))),
                     Text('৳${appState.subtotal.toInt()}', style: const TextStyle(fontWeight: FontWeight.w600)),
                   ],
                 ),
@@ -235,7 +239,7 @@ class _CartScreenState extends State<CartScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(AppStrings.deliveryCharge, style: TextStyle(color: AppColors.textSecondary)),
+                    Text(AppStrings.deliveryCharge, style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7))),
                     Text('৳${appState.deliveryCharge.toInt()}', style: const TextStyle(fontWeight: FontWeight.w600)),
                   ],
                 ),
@@ -243,7 +247,7 @@ class _CartScreenState extends State<CartScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(AppStrings.tax, style: TextStyle(color: AppColors.textSecondary)),
+                    Text(AppStrings.tax, style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7))),
                     Text('৳${appState.tax.toInt()}', style: const TextStyle(fontWeight: FontWeight.w600)),
                   ],
                 ),
@@ -277,12 +281,22 @@ class _CartScreenState extends State<CartScreen> {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      elevation: 3,
+                    ),
                     onPressed: () {
                       Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const CheckoutScreen()),
                       );
                     },
-                    child: const Text(AppStrings.proceedToCheckout),
+                    child: const Text(
+                      AppStrings.proceedToCheckout,
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                    ),
                   ),
                 ),
               ],

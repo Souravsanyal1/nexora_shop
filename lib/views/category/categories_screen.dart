@@ -15,6 +15,50 @@ class CategoriesScreen extends StatefulWidget {
 class _CategoriesScreenState extends State<CategoriesScreen> {
   int _selectedCategoryIndex = 0;
 
+  IconData _getSubcategoryIcon(String sub) {
+    final lower = sub.toLowerCase();
+    if (lower.contains('স্মার্টফোন') || lower.contains('ফোন') || lower.contains('phone')) {
+      return Icons.smartphone_rounded;
+    } else if (lower.contains('ল্যাপটপ') || lower.contains('laptop')) {
+      return Icons.laptop_mac_rounded;
+    } else if (lower.contains('ওয়াচ') || lower.contains('watch')) {
+      return Icons.watch_rounded;
+    } else if (lower.contains('হেডফোন') || lower.contains('headphone')) {
+      return Icons.headphones_rounded;
+    } else if (lower.contains('ক্যামেরা') || lower.contains('camera')) {
+      return Icons.camera_alt_rounded;
+    } else if (lower.contains('শার্ট') || lower.contains('shirt')) {
+      return Icons.checkroom_rounded;
+    } else if (lower.contains('প্যান্ট') || lower.contains('pant')) {
+      return Icons.dry_cleaning_rounded;
+    } else if (lower.contains('শাড়ি') || lower.contains('saree')) {
+      return Icons.strikethrough_s_rounded;
+    } else if (lower.contains('জুতো') || lower.contains('shoes')) {
+      return Icons.roller_skating_rounded;
+    } else if (lower.contains('ফ্রিজ') || lower.contains('রেফ্রিজারেটর') || lower.contains('fridge')) {
+      return Icons.kitchen_rounded;
+    } else if (lower.contains('এসি') || lower.contains('ac')) {
+      return Icons.ac_unit_rounded;
+    } else if (lower.contains('ওভেন') || lower.contains('মাইক্রোওয়েভ')) {
+      return Icons.microwave_rounded;
+    } else if (lower.contains('টিভি') || lower.contains('tv')) {
+      return Icons.tv_rounded;
+    } else if (lower.contains('চাল') || lower.contains('ডাল') || lower.contains('rice')) {
+      return Icons.rice_bowl_rounded;
+    } else if (lower.contains('পানীয়') || lower.contains('drink')) {
+      return Icons.local_drink_rounded;
+    } else if (lower.contains('ফল') || lower.contains('fruit')) {
+      return Icons.apple_rounded;
+    } else if (lower.contains('স্কিন') || lower.contains('skin')) {
+      return Icons.face_retouching_natural_rounded;
+    } else if (lower.contains('মেকআপ') || lower.contains('makeup')) {
+      return Icons.brush_rounded;
+    } else if (lower.contains('ফিটনেস') || lower.contains('জিমে') || lower.contains('gym')) {
+      return Icons.fitness_center_rounded;
+    }
+    return Icons.category_rounded;
+  }
+
   @override
   Widget build(BuildContext context) {
     final appState = context.watch<AppStateProvider>();
@@ -48,7 +92,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                     // Sidebar categories
                     Container(
                       width: 110,
-                      color: AppColors.inputBackground,
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? const Color(0xFF141720)
+                          : const Color(0xFFF4F6F9),
                       child: ListView.builder(
                         itemCount: categories.length,
                         itemBuilder: (context, index) {
@@ -60,7 +106,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
                               decoration: BoxDecoration(
-                                color: isSelected ? Colors.white : Colors.transparent,
+                                color: isSelected
+                                    ? Theme.of(context).scaffoldBackgroundColor
+                                    : Colors.transparent,
                                 border: Border(
                                   left: BorderSide(
                                     color: isSelected ? AppColors.primary : Colors.transparent,
@@ -72,7 +120,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                 children: [
                                   Icon(
                                     cat.icon,
-                                    color: isSelected ? AppColors.primary : AppColors.textSecondary,
+                                    color: isSelected ? AppColors.primary : Colors.grey,
                                     size: 24,
                                   ),
                                   const SizedBox(height: 6),
@@ -82,7 +130,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                                      color: isSelected ? AppColors.primary : AppColors.textSecondary,
+                                      color: isSelected
+                                          ? AppColors.primary
+                                          : Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
                                     ),
                                   ),
                                 ],
@@ -102,7 +152,11 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                           children: [
                             Text(
                               activeCategory.name,
-                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                                color: Theme.of(context).textTheme.titleLarge?.color,
+                              ),
                             ),
                             const SizedBox(height: 16),
                             Expanded(
@@ -112,10 +166,12 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                   crossAxisCount: 2,
                                   crossAxisSpacing: 12,
                                   mainAxisSpacing: 12,
-                                  childAspectRatio: 1.1,
+                                  childAspectRatio: 1.0,
                                 ),
                                 itemBuilder: (context, index) {
                                   final sub = activeCategory.subCategories[index];
+                                  final subIcon = _getSubcategoryIcon(sub);
+
                                   return GestureDetector(
                                     onTap: () {
                                       Navigator.of(context).push(
@@ -123,20 +179,41 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                       );
                                     },
                                     child: Container(
+                                      padding: const EdgeInsets.all(12),
                                       decoration: BoxDecoration(
-                                        color: AppColors.primaryLight,
-                                        borderRadius: BorderRadius.circular(12),
-                                        border: Border.all(color: AppColors.primary.withValues(alpha: 0.1)),
+                                        color: Theme.of(context).cardColor,
+                                        borderRadius: BorderRadius.circular(16),
+                                        border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withValues(alpha: 0.06),
+                                            blurRadius: 6,
+                                            offset: const Offset(0, 2),
+                                          ),
+                                        ],
                                       ),
                                       child: Column(
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
-                                          const Icon(Icons.shopping_bag_outlined, color: AppColors.primary, size: 32),
-                                          const SizedBox(height: 8),
+                                          Container(
+                                            padding: const EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary.withValues(alpha: 0.12),
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: Icon(subIcon, color: AppColors.primary, size: 28),
+                                          ),
+                                          const SizedBox(height: 10),
                                           Text(
                                             sub,
                                             textAlign: TextAlign.center,
-                                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.bold,
+                                              color: Theme.of(context).textTheme.bodyLarge?.color,
+                                            ),
                                           ),
                                         ],
                                       ),

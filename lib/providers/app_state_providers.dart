@@ -8,14 +8,42 @@ import '../models/notification_model.dart';
 import '../core/services/firestore_service.dart';
 import '../core/services/cloudinary_service.dart';
 import '../core/services/notification_service.dart';
+import '../core/services/location_service.dart';
 
 class AppStateProvider extends ChangeNotifier {
   final FirestoreService _firestoreService = FirestoreService();
+  final LocationService _locationService = LocationService();
 
   StreamSubscription<List<ProductModel>>? _productsSub;
   StreamSubscription<List<CategoryModel>>? _categoriesSub;
   StreamSubscription<List<OrderModel>>? _ordersSub;
   StreamSubscription<List<NotificationModel>>? _notificationsSub;
+
+  // Live Location State
+  String _userLocation = 'ধানমন্ডি, ঢাকা';
+  String get userLocation => _userLocation;
+
+  bool _isFetchingLocation = false;
+  bool get isFetchingLocation => _isFetchingLocation;
+
+  Future<void> fetchAndUpdateUserLocation() async {
+    _isFetchingLocation = true;
+    notifyListeners();
+
+    final position = await _locationService.getCurrentPosition();
+    if (position != null) {
+      final address = await _locationService.getAddressFromPosition(position);
+      _userLocation = address;
+    }
+
+    _isFetchingLocation = false;
+    notifyListeners();
+  }
+
+  void updateUserLocation(String address) {
+    _userLocation = address;
+    notifyListeners();
+  }
 
   // Real-time Lists with initial offline fallbacks
   List<ProductModel> _products = defaultProducts;

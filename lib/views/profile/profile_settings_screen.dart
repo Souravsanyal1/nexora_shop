@@ -139,9 +139,19 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               // Save Button
               SizedBox(
                 width: double.infinity,
+                height: 52,
                 child: ElevatedButton.icon(
-                  icon: const Icon(Icons.save_outlined),
-                  label: const Text('পরিবর্তনগুলো সংরক্ষণ করুন (Save Settings)'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    elevation: 3,
+                  ),
+                  icon: const Icon(Icons.save_rounded, color: Colors.white),
+                  label: const Text(
+                    'পরিবর্তনগুলো সংরক্ষণ করুন (Save Settings)',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+                  ),
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       ScaffoldMessenger.of(context).showSnackBar(
