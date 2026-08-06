@@ -6,6 +6,7 @@ import '../../providers/app_state_providers.dart';
 import '../orders/orders_screen.dart';
 import '../wishlist/wishlist_screen.dart';
 import 'address_screen.dart';
+import 'profile_settings_screen.dart';
 import '../admin/admin_dashboard_screen.dart';
 import '../auth/login_register_screen.dart';
 
@@ -31,7 +32,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.settings_outlined),
-            onPressed: () {},
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const ProfileSettingsScreen()),
+              );
+            },
           ),
         ],
       ),

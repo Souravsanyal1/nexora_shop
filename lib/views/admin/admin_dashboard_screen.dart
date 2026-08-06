@@ -5,6 +5,7 @@ import '../../providers/app_state_providers.dart';
 import '../../models/product_model.dart';
 import '../../models/category_model.dart';
 import 'add_edit_product_dialog.dart';
+import '../widgets/media_upload_box.dart';
 
 class AdminDashboardScreen extends StatefulWidget {
   const AdminDashboardScreen({super.key});
@@ -632,12 +633,24 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
               ),
             ),
             const SizedBox(height: 12),
-            TextField(
-              controller: imageController,
-              decoration: const InputDecoration(
-                labelText: 'ছবি URL (Optional)',
-                hintText: 'https://images.unsplash.com/...',
-              ),
+            StatefulBuilder(
+              builder: (ctx, setDialogState) {
+                return MediaUploadBox(
+                  title: 'নোটিফিকেশন ব্যানার/ছবি আপলোড (Optional)',
+                  hintText: 'Drag and Drop promo image or tap to Browse',
+                  currentMediaUrl: imageController.text.isNotEmpty ? imageController.text : null,
+                  onMediaSelected: (path) {
+                    setDialogState(() {
+                      imageController.text = path;
+                    });
+                  },
+                  onMediaRemoved: () {
+                    setDialogState(() {
+                      imageController.text = '';
+                    });
+                  },
+                );
+              },
             ),
           ],
         ),

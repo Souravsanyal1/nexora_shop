@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../models/product_model.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/services/cloudinary_service.dart';
-import '../../core/services/media_service.dart';
+import '../widgets/media_upload_box.dart';
 
 class AddEditProductDialog extends StatefulWidget {
   final ProductModel? product;
@@ -161,25 +160,21 @@ class _AddEditProductDialogState extends State<AddEditProductDialog> {
                 ),
                 const SizedBox(height: 12),
 
-                // Cloudinary Photo URL with Camera & Gallery Picker
-                TextFormField(
-                  controller: _imageUrlController,
-                  decoration: InputDecoration(
-                    labelText: 'ছবি URL / আপলোড (Cloudinary Auto-Optimized)',
-                    hintText: 'https://...',
-                    suffixIcon: IconButton(
-                      icon: const Icon(Icons.add_a_photo_outlined, color: AppColors.primary),
-                      tooltip: 'ক্যামেরা/গ্যালারি থেকে ছবি আপলোড করুন',
-                      onPressed: () async {
-                        final path = await MediaService.showImageSourcePicker(context);
-                        if (path != null) {
-                          setState(() {
-                            _imageUrlController.text = path;
-                          });
-                        }
-                      },
-                    ),
-                  ),
+                // Media Upload Box for Product Photo
+                MediaUploadBox(
+                  title: 'পণ্যের ছবি আপলোড (Product Asset Upload)',
+                  hintText: 'Drag and Drop product photo or tap to Browse',
+                  currentMediaUrl: _imageUrlController.text.isNotEmpty ? _imageUrlController.text : null,
+                  onMediaSelected: (path) {
+                    setState(() {
+                      _imageUrlController.text = path;
+                    });
+                  },
+                  onMediaRemoved: () {
+                    setState(() {
+                      _imageUrlController.text = '';
+                    });
+                  },
                 ),
                 const SizedBox(height: 12),
 
